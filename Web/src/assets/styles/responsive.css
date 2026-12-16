@@ -1,3 +1,12 @@
-/* Shared responsive rules go here */
+/* Shared responsive rules */
 @media (max-width: 768px) {
+  .header { flex-direction: row; gap: 8px; padding: 10px 14px; }
+  .header-name { display: none; }
+  .layout-content { padding: 16px; }
+
+  /* the slot always reserves the slim rail; the open menu floats over the page */
+  .sidebar-slot, .sidebar-slot.collapsed { width: 68px; }
+  .sidebar { position: fixed; top: var(--header-h); left: 0; bottom: 0; height: auto; width: 68px; z-index: 200; transition: width .25s ease; }
+  .sidebar-slot:not(.collapsed) .sidebar { width: 260px; box-shadow: 6px 0 24px rgba(15, 42, 107, .2); }
+  .sidebar-backdrop { display: block; }
 }
