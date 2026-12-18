@@ -1,0 +1,17 @@
+/* Supervisor reports */
+
+.report-filter { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.report-filter label { display: flex; flex-direction: column; gap: 4px; }
+.report-filter input, .report-filter select { padding: 8px 12px; border: 1px solid #c7d6f0; border-radius: 999px; background: #fff; font-size: 14px; }
+.report-filter input:focus, .report-filter select:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(29, 78, 216, .15); }
+
+.report-tabs { margin-bottom: 16px; }
+.report-table tfoot td { font-weight: 700; background: #e8f1ff; color: var(--color-primary-dark); border-bottom: none; }
+.rate-good { color: #166534; font-weight: 700; }
+.rate-low { color: #b45309; font-weight: 700; }
+
+/* print: only the report itself */
+@media print {
+  .header, .sidebar-slot, .sidebar-backdrop, .footer, .report-filter, .report-tabs, .action-row { display: none !important; }
+  .layout-content { padding: 0; }
+}

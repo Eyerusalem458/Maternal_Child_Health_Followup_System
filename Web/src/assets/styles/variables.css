@@ -1,0 +1,18 @@
+:root {
+  --color-primary: #1d4ed8;
+  --color-primary-dark: #1e3a8a;
+  --color-accent: #0ea5e9;
+  --color-navy: #0f2a6b;
+  --color-bg: #eef5ff;
+  --color-surface: #ffffff;
+  --color-text: #1e293b;
+  --color-muted: #64748b;
+  --color-border: #d6e2f5;
+  --color-danger: #dc2626;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --gradient-brand: linear-gradient(90deg, #1e40af, #0ea5e9);
+  --radius: 14px;
+  --sidebar-width: 250px;
+  --shadow-card: 0 8px 24px rgba(30, 64, 175, 0.10);
+}
