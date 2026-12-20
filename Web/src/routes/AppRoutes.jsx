@@ -14,6 +14,17 @@ import ReferralDetails from "../pages/professional/ReferralDetails";
 import UpdateReferralStatus from "../pages/professional/UpdateReferralStatus";
 import ReferralFeedback from "../pages/professional/ReferralFeedback";
 
+import AdminLayout from "../layouts/AdminLayout";
+import AdminDashboard from "../pages/admin/AdminDashboard";
+import UserManagement from "../pages/admin/UserManagement";
+import CreateUser from "../pages/admin/CreateUser";
+import EditUser from "../pages/admin/EditUser";
+import FacilityManagement from "../pages/admin/FacilityManagement";
+import SystemSettings from "../pages/admin/SystemSettings";
+import SMSManagement from "../pages/admin/SMSManagement";
+import SMSHistory from "../pages/admin/SMSHistory";
+import AccountSettings from "../pages/common/AccountSettings";
+
 // Supervisor imports (Member 2)
 import SupervisorLayout from "../layouts/SupervisorLayout";
 import SupervisorDashboard from "../pages/supervisor/SupervisorDashboard";
@@ -44,6 +55,21 @@ export default function AppRoutes() {
           </Route>
         </Route>
 
+        {/* ---------- Supervisor (Member 2): add routes here when merged ---------- */}
+        {/* ---------- Admin (Member 3): add routes here when merged ---------- */}
+                 <Route element={<RoleBasedRoute allowedRoles={["admin"]} />}>
+                         <Route path="/admin" element={<AdminLayout />}>
+                           <Route index element={<AdminDashboard />} />
+                           <Route path="users" element={<UserManagement />} />
+                           <Route path="users/new" element={<CreateUser />} />
+                           <Route path="users/:id/edit" element={<EditUser />} />
+                           <Route path="facilities" element={<FacilityManagement />} />
+                           <Route path="settings" element={<SystemSettings />} />
+                           <Route path="sms" element={<SMSManagement />} />
+                           <Route path="sms/history" element={<SMSHistory />} /> 
+                           <Route path="account" element={<AccountSettings />} />
+                         </Route>
+                       </Route>
         {/* Supervisor (Member 2) */}
         <Route element={<RoleBasedRoute allowedRoles={["supervisor"]} />}>
           <Route path="/supervisor" element={<SupervisorLayout />}>

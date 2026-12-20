@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 
-// links: [{ to: "/professional", label: "Dashboard", end?: true }]
+// links: [{ to: "/professional", label: "Dashboard", end?: true, icon?: <svg/> }]  (icon falls back to the first letter)
 // open: expanded or collapsed rail. onToggle: hamburger click. onNavigate: after a link click.
 export default function Sidebar({ links, open = true, onToggle, onNavigate }) {
   return (
@@ -26,7 +26,7 @@ export default function Sidebar({ links, open = true, onToggle, onNavigate }) {
             onClick={onNavigate}
             className={({ isActive }) => (isActive ? "side-link active" : "side-link")}
           >
-            <span className="side-ico">{l.label.charAt(0)}</span>
+            <span className="side-ico">{l.icon || l.label.charAt(0)}</span>
             <span className="side-text">{l.label}</span>
           </NavLink>
         ))}
