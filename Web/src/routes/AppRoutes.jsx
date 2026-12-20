@@ -1,3 +1,4 @@
+
 import { Routes, Route, Navigate } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute";
 import RoleBasedRoute from "./RoleBasedRoute";
@@ -13,6 +14,7 @@ import ReferralDetails from "../pages/professional/ReferralDetails";
 import UpdateReferralStatus from "../pages/professional/UpdateReferralStatus";
 import ReferralFeedback from "../pages/professional/ReferralFeedback";
 
+// Supervisor imports (Member 2)
 import SupervisorLayout from "../layouts/SupervisorLayout";
 import SupervisorDashboard from "../pages/supervisor/SupervisorDashboard";
 import MotherMonitoring from "../pages/supervisor/MotherMonitoring";
@@ -31,7 +33,7 @@ export default function AppRoutes() {
       <Route path="/forgot-password" element={<ForgotPassword />} />
 
       <Route element={<ProtectedRoute />}>
-        {/* ---------- Healthcare professional (Member 1) ---------- */}
+        {/* Healthcare professional (Member 1) */}
         <Route element={<RoleBasedRoute allowedRoles={["professional"]} />}>
           <Route path="/professional" element={<ProfessionalLayout />}>
             <Route index element={<ProfessionalDashboard />} />
@@ -42,7 +44,7 @@ export default function AppRoutes() {
           </Route>
         </Route>
 
-        {/* ---------- Supervisor ---------- */}
+        {/* Supervisor (Member 2) */}
         <Route element={<RoleBasedRoute allowedRoles={["supervisor"]} />}>
           <Route path="/supervisor" element={<SupervisorLayout />}>
             <Route index element={<SupervisorDashboard />} />
@@ -56,7 +58,7 @@ export default function AppRoutes() {
           </Route>
         </Route>
 
-        {/* ---------- Admin (Member 3): add routes here when merged ---------- */}
+        {/* Admin (Member 3): add routes here when merged */}
       </Route>
 
       <Route path="*" element={<Navigate to="/login" replace />} />
