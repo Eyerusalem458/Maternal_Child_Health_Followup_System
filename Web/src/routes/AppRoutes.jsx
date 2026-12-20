@@ -1,3 +1,4 @@
+
 import { Routes, Route, Navigate } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute";
 import RoleBasedRoute from "./RoleBasedRoute";
@@ -24,6 +25,16 @@ import SMSManagement from "../pages/admin/SMSManagement";
 import SMSHistory from "../pages/admin/SMSHistory";
 import AccountSettings from "../pages/common/AccountSettings";
 
+// Supervisor imports (Member 2)
+import SupervisorLayout from "../layouts/SupervisorLayout";
+import SupervisorDashboard from "../pages/supervisor/SupervisorDashboard";
+import MotherMonitoring from "../pages/supervisor/MotherMonitoring";
+import ChildMonitoring from "../pages/supervisor/ChildMonitoring";
+import AppointmentMonitoring from "../pages/supervisor/AppointmentMonitoring";
+import FollowupMonitoring from "../pages/supervisor/FollowupMonitoring";
+import HomeVisitMonitoring from "../pages/supervisor/HomeVisitMonitoring";
+import ReferralMonitoring from "../pages/supervisor/ReferralMonitoring";
+import Reports from "../pages/supervisor/Reports";
 
 export default function AppRoutes() {
   return (
@@ -33,7 +44,7 @@ export default function AppRoutes() {
       <Route path="/forgot-password" element={<ForgotPassword />} />
 
       <Route element={<ProtectedRoute />}>
-        {/* ---------- Healthcare professional (Member 1) ---------- */}
+        {/* Healthcare professional (Member 1) */}
         <Route element={<RoleBasedRoute allowedRoles={["professional"]} />}>
           <Route path="/professional" element={<ProfessionalLayout />}>
             <Route index element={<ProfessionalDashboard />} />
@@ -59,6 +70,21 @@ export default function AppRoutes() {
                            <Route path="account" element={<AccountSettings />} />
                          </Route>
                        </Route>
+        {/* Supervisor (Member 2) */}
+        <Route element={<RoleBasedRoute allowedRoles={["supervisor"]} />}>
+          <Route path="/supervisor" element={<SupervisorLayout />}>
+            <Route index element={<SupervisorDashboard />} />
+            <Route path="mothers" element={<MotherMonitoring />} />
+            <Route path="children" element={<ChildMonitoring />} />
+            <Route path="appointments" element={<AppointmentMonitoring />} />
+            <Route path="followups" element={<FollowupMonitoring />} />
+            <Route path="home-visits" element={<HomeVisitMonitoring />} />
+            <Route path="referrals" element={<ReferralMonitoring />} />
+            <Route path="reports" element={<Reports />} />
+          </Route>
+        </Route>
+
+        {/* Admin (Member 3): add routes here when merged */}
       </Route>
 
       <Route path="*" element={<Navigate to="/login" replace />} />
