@@ -1,5 +1,6 @@
-import ReferralStatus from "./ReferralStatus";
+import ReferralStatus, { UrgencyBadge } from "./ReferralStatus";
 import { formatDate } from "../../utils/dateFormatter";
+import { getPatientName } from "../../api/referral.api";
 
 function Item({ label, children }) {
   return (
@@ -11,40 +12,81 @@ function Item({ label, children }) {
 }
 
 export default function ReferralDetails({ referral }) {
+  const s = referral.summary || {};
+  const visit = s.lastVisit;
+
   return (
-    <div className="panel">
-      <div className="panel-head">
-        <h3>{referral.id}</h3>
-        <ReferralStatus status={referral.status} />
-      </div>
-
-      <div className="detail-grid">
-        <Item label="Mother">{referral.motherName}</Item>
-        <Item label="Age">{referral.age}</Item>
-        <Item label="Child">{referral.childName !== "-" ? referral.childName : ""}</Item>
-        <Item label="Priority">{referral.priority}</Item>
-        <Item label="Referred from">{referral.fromFacility}</Item>
-        <Item label="Referred to">{referral.toFacility}</Item>
-        <Item label="Date">{formatDate(referral.createdAt)}</Item>
-        <Item label="Reason">{referral.reason}</Item>
-      </div>
-
-      <div className="detail-item">
-        <span className="detail-label">Clinical notes</span>
-        <p className="detail-value">{referral.notes || "-"}</p>
-      </div>
-
-      <h4 className="section-title">Feedback</h4>
-      {referral.feedback?.length ? (
-        referral.feedback.map((f) => (
-          <div key={f.id} className="feedback-item">
-            <p>{f.text}</p>
-            <small>{f.author} · {formatDate(f.createdAt)}</small>
+    <div className="stack">
+      {/* referral */}
+      <div className="panel">
+        <div className="panel-head">
+          <h3>{referral.id}</h3>
+          <div className="badge-row">
+            <UrgencyBadge urgency={referral.urgency} />
+            <ReferralStatus status={referral.status} />
           </div>
-        ))
-      ) : (
-        <p className="muted">No feedback yet.</p>
-      )}
+        </div>
+        <div className="detail-grid">
+          <Item label="Patient">{getPatientName(referral)} ({referral.patientType === "child" ? "Child" : "Mother"})</Item>
+          <Item label="Referred by">
+            {referral.referredBy ? `${referral.referredBy.name}, ${referral.referredBy.kebele}` : ""}
+          </Item>
+          <Item label="Referred from">{referral.fromFacility}</Item>
+          <Item label="Referred to">{referral.toFacility}</Item>
+          <Item label="Date">{formatDate(referral.createdAt)}</Item>
+          <Item label="Reason">{referral.reason}</Item>
+        </div>
+        <div className="detail-item">
+          <span className="detail-label">Notes from the CHW</span>
+          <p className="detail-value">{referral.notes || "-"}</p>
+        </div>
+        {referral.status === "cancelled" && (
+          <div className="detail-item" style={{ marginTop: 12 }}>
+            <span className="detail-label">Reason for returning the referral</span>
+            <p className="detail-value">{referral.cancelReason || "-"}</p>
+          </div>
+        )}
+      </div>
+
+      {/* patient summary */}
+      <div className="panel">
+        <h3 className="section-title" style={{ marginTop: 0 }}>Patient summary</h3>
+        <div className="detail-grid">
+          <Item label="Age">{s.ageText}</Item>
+          <Item label="Kebele">{s.kebele}</Item>
+          {s.pregnancy && <Item label="Pregnancy">{s.pregnancy}</Item>}
+          {s.vaccination && <Item label="Vaccination">{s.vaccination}</Item>}
+          <Item label="Last visit">{visit ? formatDate(visit.date) : ""}</Item>
+          {visit?.bp && <Item label="Blood pressure">{visit.bp}</Item>}
+          <Item label="Weight">{visit?.weight}</Item>
+        </div>
+        <div className="detail-item">
+          <span className="detail-label">Danger signs recorded</span>
+          {visit?.dangerSigns?.length ? (
+            <div className="chip-list">
+              {visit.dangerSigns.map((d) => (
+                <span key={d} className="chip-danger">{d}</span>
+              ))}
+            </div>
+          ) : (
+            <span className="detail-value">None recorded</span>
+          )}
+        </div>
+      </div>
+
+      {/* outcome and feedback (one per referral) */}
+      <div className="panel">
+        <h3 className="section-title" style={{ marginTop: 0 }}>Outcome and feedback</h3>
+        {referral.feedback ? (
+          <div className="feedback-item">
+            <p><strong>{referral.feedback.outcome}</strong></p>
+            <p>{referral.feedback.text}</p>
+            <small>{referral.feedback.author} · {formatDate(referral.feedback.createdAt)}</small>
+          </div>
+        ) : (
+          <p className="muted">No outcome or feedback recorded yet.</p>
+        )}
+      </div>
     </div>
   );
 }
