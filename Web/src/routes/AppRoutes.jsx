@@ -42,7 +42,7 @@ export default function AppRoutes() {
       <Route path="/" element={<Splash />} />
       <Route path="/login" element={<Login />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
-
+      
       <Route element={<ProtectedRoute />}>
         {/* Healthcare professional (Member 1) */}
         <Route element={<RoleBasedRoute allowedRoles={["professional"]} />}>
@@ -52,6 +52,7 @@ export default function AppRoutes() {
             <Route path="referrals/:id" element={<ReferralDetails />} />
             <Route path="referrals/:id/status" element={<UpdateReferralStatus />} />
             <Route path="referrals/:id/feedback" element={<ReferralFeedback />} />
+            <Route path="account" element={<AccountSettings />} />
           </Route>
         </Route>
 
