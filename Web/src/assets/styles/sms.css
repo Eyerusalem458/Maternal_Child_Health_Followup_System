@@ -1,0 +1,79 @@
+/* ===== Admin + SMS module (Member 3). Imported by AdminLayout.jsx ===== */
+
+/* status badges (pending / accepted etc. already exist in global.css) */
+.badge-sent { background: #dbeafe; color: #1e40af; }
+.badge-delivered { background: #dcfce7; color: #166534; }
+.badge-failed { background: #fee2e2; color: #991b1b; }
+.badge-active { background: #dcfce7; color: #166534; }
+.badge-inactive { background: #e2e8f0; color: #475569; }
+
+/* stat card accents */
+.stat-sent { border-left-color: #2563eb; }
+.stat-delivered { border-left-color: #16a34a; }
+.stat-failed { border-left-color: #dc2626; }
+.stat-rate { border-left-color: #0ea5e9; }
+
+/* small helpers */
+.btn-sm { padding: 5px 14px; font-size: 13px; }
+.data-table .btn { padding: 5px 14px; font-size: 13px; box-shadow: none; }
+.row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.cell-truncate { display: block; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.retry-note { font-size: 13px; color: var(--color-muted); }
+.link-btn { background: none; border: none; color: var(--color-primary); cursor: pointer; font-size: 13px; }
+.link-btn:disabled { color: var(--color-muted); cursor: default; }
+
+/* inputs in forms and filter bars */
+.form-stack input:not([type="checkbox"]), .toolbar input[type="date"] {
+  padding: 8px 14px; border: 1px solid #c7d6f0; border-radius: 999px; background: #fff; font: inherit; font-size: 14px;
+}
+.form-stack input:not([type="checkbox"]):focus, .toolbar input[type="date"]:focus {
+  outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(29, 78, 216, .15);
+}
+.form-stack.panel { max-width: 620px; }
+.modal .form-stack { max-width: none; }
+.check-row { flex-direction: row !important; align-items: center; gap: 10px !important; }
+.check-row input { width: 18px; height: 18px; accent-color: var(--color-primary); }
+.date-field { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--color-muted); }
+
+/* dashboard */
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.plain-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.plain-list li { display: flex; justify-content: space-between; border-bottom: 1px solid #e3ecfa; padding-bottom: 8px; }
+.chart-box { height: 280px; }
+
+/* SMS details */
+.sms-bubble { background: #f1f7ff; border-radius: 14px; padding: 12px 14px; line-height: 1.5; }
+.timeline { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.timeline li { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; border-left: 3px solid var(--color-accent); padding-left: 12px; }
+.timeline span { color: var(--color-muted); }
+.sms-details .detail-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.modal:has(.sms-details) { width: min(620px, 94vw); max-height: 90vh; overflow-y: auto; }
+
+/* notifications */
+.notif-fab { position: fixed; right: 24px; bottom: 24px; z-index: 120; }
+.notif-bell { position: relative; width: 52px; height: 52px; border: none; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #fff;
+  background: var(--gradient-brand); box-shadow: 0 8px 20px rgba(14, 165, 233, .4); }
+.notif-count { position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 999px; border: 2px solid #fff;
+  background: var(--color-danger); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+.notif-panel { position: absolute; right: 0; bottom: 64px; width: min(360px, calc(100vw - 32px)); max-height: 70vh; overflow-y: auto;
+  background: #fff; border: 1px solid var(--color-border); border-radius: 18px; box-shadow: var(--shadow-card); }
+.notif-list { display: flex; flex-direction: column; }
+.notif-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 1px solid #e3ecfa; }
+.notif-empty { padding: 16px; text-align: center; }
+.notif-item { display: flex; flex-direction: column; gap: 2px; text-align: left; width: 100%; padding: 10px 14px; background: none; border: none; border-bottom: 1px solid #e3ecfa;
+  border-left: 4px solid transparent; font: inherit; cursor: pointer; }
+.notif-item:last-child { border-bottom: none; }
+.notif-item.unread { background: #f1f7ff; }
+.notif-item.unread .notif-title { font-weight: 700; }
+.notif-title { font-size: 14px; color: var(--color-navy); }
+.notif-msg { font-size: 13px; color: var(--color-text); }
+.notif-info { border-left-color: var(--color-accent); }
+.notif-success { border-left-color: var(--color-success); }
+.notif-warning { border-left-color: var(--color-warning); }
+.notif-error { border-left-color: var(--color-danger); }
+.panel .notif-list { margin: -20px; }
+
+@media (max-width: 768px) {
+  .sms-filter .search-bar { max-width: none; }
+  .notif-fab { right: 14px; bottom: 14px; }
+}

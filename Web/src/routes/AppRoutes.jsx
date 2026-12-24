@@ -2,15 +2,13 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute";
 import RoleBasedRoute from "./RoleBasedRoute";
-import ManageHEWs from "../pages/supervisor/ManageHEWs";
-import AttendanceManagement from "../pages/supervisor/AttendanceManagement";
-import TaskAssignment from "../pages/supervisor/TaskAssignment";
-import Notifications from "../pages/supervisor/Notifications";
-import AccountSettings from "../pages/supervisor/AccountSettings";
+
+// Authentication
 import Splash from "../pages/auth/Splash";
 import Login from "../pages/auth/Login";
 import ForgotPassword from "../pages/auth/ForgotPassword";
 
+// Professional
 import ProfessionalLayout from "../layouts/ProfessionalLayout";
 import ProfessionalDashboard from "../pages/professional/ProfessionalDashboard";
 import IncomingReferrals from "../pages/professional/IncomingReferrals";
@@ -18,7 +16,21 @@ import ReferralDetails from "../pages/professional/ReferralDetails";
 import UpdateReferralStatus from "../pages/professional/UpdateReferralStatus";
 import ReferralFeedback from "../pages/professional/ReferralFeedback";
 
-// Supervisor imports (Member 2)
+// Admin
+import AdminLayout from "../layouts/AdminLayout";
+import AdminDashboard from "../pages/admin/AdminDashboard";
+import UserManagement from "../pages/admin/UserManagement";
+import CreateUser from "../pages/admin/CreateUser";
+import EditUser from "../pages/admin/EditUser";
+import FacilityManagement from "../pages/admin/FacilityManagement";
+import SystemSettings from "../pages/admin/SystemSettings";
+import SMSManagement from "../pages/admin/SMSManagement";
+import SMSHistory from "../pages/admin/SMSHistory";
+
+// Common account settings
+import CommonAccountSettings from "../pages/common/AccountSettings";
+
+// Supervisor
 import SupervisorLayout from "../layouts/SupervisorLayout";
 import SupervisorDashboard from "../pages/supervisor/SupervisorDashboard";
 import MotherMonitoring from "../pages/supervisor/MotherMonitoring";
@@ -28,6 +40,11 @@ import FollowupMonitoring from "../pages/supervisor/FollowupMonitoring";
 import HomeVisitMonitoring from "../pages/supervisor/HomeVisitMonitoring";
 import ReferralMonitoring from "../pages/supervisor/ReferralMonitoring";
 import Reports from "../pages/supervisor/Reports";
+import ManageHEWs from "../pages/supervisor/ManageHEWs";
+import AttendanceManagement from "../pages/supervisor/AttendanceManagement";
+import TaskAssignment from "../pages/supervisor/TaskAssignment";
+import Notifications from "../pages/supervisor/Notifications";
+import SupervisorAccountSettings from "../pages/supervisor/AccountSettings";
 
 export default function AppRoutes() {
   return (
@@ -37,7 +54,8 @@ export default function AppRoutes() {
       <Route path="/forgot-password" element={<ForgotPassword />} />
 
       <Route element={<ProtectedRoute />}>
-        {/* Healthcare professional (Member 1) */}
+
+        {/* Healthcare Professional */}
         <Route element={<RoleBasedRoute allowedRoles={["professional"]} />}>
           <Route path="/professional" element={<ProfessionalLayout />}>
             <Route index element={<ProfessionalDashboard />} />
@@ -45,10 +63,26 @@ export default function AppRoutes() {
             <Route path="referrals/:id" element={<ReferralDetails />} />
             <Route path="referrals/:id/status" element={<UpdateReferralStatus />} />
             <Route path="referrals/:id/feedback" element={<ReferralFeedback />} />
+            <Route path="account" element={<CommonAccountSettings />} />
           </Route>
         </Route>
 
-        {/* Supervisor (Member 2) */}
+        {/* Administrator */}
+        <Route element={<RoleBasedRoute allowedRoles={["admin"]} />}>
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<AdminDashboard />} />
+            <Route path="users" element={<UserManagement />} />
+            <Route path="users/new" element={<CreateUser />} />
+            <Route path="users/:id/edit" element={<EditUser />} />
+            <Route path="facilities" element={<FacilityManagement />} />
+            <Route path="settings" element={<SystemSettings />} />
+            <Route path="sms" element={<SMSManagement />} />
+            <Route path="sms/history" element={<SMSHistory />} />
+            <Route path="account" element={<CommonAccountSettings />} />
+          </Route>
+        </Route>
+
+        {/* Supervisor */}
         <Route element={<RoleBasedRoute allowedRoles={["supervisor"]} />}>
           <Route path="/supervisor" element={<SupervisorLayout />}>
             <Route index element={<SupervisorDashboard />} />
@@ -65,11 +99,10 @@ export default function AppRoutes() {
             <Route path="tasks" element={<TaskAssignment />} />
             <Route path="tasks/new" element={<TaskAssignment key="new" />} />
             <Route path="notifications" element={<Notifications />} />
-            <Route path="account" element={<AccountSettings />} />
+            <Route path="account" element={<SupervisorAccountSettings />} />
           </Route>
         </Route>
 
-        {/* Admin (Member 3): add routes here when merged */}
       </Route>
 
       <Route path="*" element={<Navigate to="/login" replace />} />

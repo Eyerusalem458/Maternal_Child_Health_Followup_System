@@ -1,12 +1,17 @@
+
 import { useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 
-// links: [{ to: "/professional", label: "Dashboard", end?: true }]
-// open: expanded or collapsed rail. onToggle: hamburger click. onNavigate: after a link click.
+// Supports both grouped and normal sidebar links.
 function SidebarGroup({ group, renderLink }) {
   const { pathname } = useLocation();
-  const active = group.children.some((c) => pathname.startsWith(c.to));
+
+  const active = group.children.some((c) =>
+    pathname.startsWith(c.to)
+  );
+
   const [open, setOpen] = useState(active);
+
   return (
     <>
       <button
@@ -15,18 +20,42 @@ function SidebarGroup({ group, renderLink }) {
         title={group.label}
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        style={{ border: 0, background: "transparent", font: "inherit", cursor: "pointer", textAlign: "left" }}
+        style={{
+          border: 0,
+          background: "transparent",
+          font: "inherit",
+          cursor: "pointer",
+          textAlign: "left",
+        }}
       >
         <span className="side-ico">{group.icon}</span>
-        <span className="side-text">{group.label} {open ? "▾" : "▸"}</span>
+        <span className="side-text">
+          {group.label} {open ? "▾" : "▸"}
+        </span>
       </button>
-      {open && <div style={{ display: "flex", flexDirection: "column", gap: "inherit", paddingLeft: 14 }}>{group.children.map(renderLink)}</div>}
+
+      {open && (
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "inherit",
+            paddingLeft: 14,
+          }}
+        >
+          {group.children.map(renderLink)}
+        </div>
+      )}
     </>
   );
 }
 
-export default function Sidebar({ links, open = true, onToggle, onNavigate }) {
-  // links without an icon still show their first letter
+export default function Sidebar({
+  links,
+  open = true,
+  onToggle,
+  onNavigate,
+}) {
   const renderLink = (l) => (
     <NavLink
       key={l.to}
@@ -34,9 +63,13 @@ export default function Sidebar({ links, open = true, onToggle, onNavigate }) {
       end={l.end}
       title={l.label}
       onClick={onNavigate}
-      className={({ isActive }) => (isActive ? "side-link active" : "side-link")}
+      className={({ isActive }) =>
+        isActive ? "side-link active" : "side-link"
+      }
     >
-      <span className="side-ico">{l.icon || l.label.charAt(0)}</span>
+      <span className="side-ico">
+        {l.icon || l.label.charAt(0)}
+      </span>
       <span className="side-text">{l.label}</span>
     </NavLink>
   );
@@ -51,13 +84,21 @@ export default function Sidebar({ links, open = true, onToggle, onNavigate }) {
           aria-label={open ? "Collapse menu" : "Expand menu"}
           aria-expanded={open}
         >
-          <span className="bars"><i /><i /><i /></span>
+          <span className="bars">
+            <i />
+            <i />
+            <i />
+          </span>
           <span className="side-text">Menu</span>
         </button>
 
         {links.map((l) =>
           l.children ? (
-            <SidebarGroup key={l.label} group={l} renderLink={renderLink} />
+            <SidebarGroup
+              key={l.label}
+              group={l}
+              renderLink={renderLink}
+            />
           ) : (
             renderLink(l)
           )
