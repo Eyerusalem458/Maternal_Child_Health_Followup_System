@@ -2,7 +2,11 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute";
 import RoleBasedRoute from "./RoleBasedRoute";
-
+import ManageHEWs from "../pages/supervisor/ManageHEWs";
+import AttendanceManagement from "../pages/supervisor/AttendanceManagement";
+import TaskAssignment from "../pages/supervisor/TaskAssignment";
+import Notifications from "../pages/supervisor/Notifications";
+import AccountSettings from "../pages/supervisor/AccountSettings";
 import Splash from "../pages/auth/Splash";
 import Login from "../pages/auth/Login";
 import ForgotPassword from "../pages/auth/ForgotPassword";
@@ -55,6 +59,13 @@ export default function AppRoutes() {
             <Route path="home-visits" element={<HomeVisitMonitoring />} />
             <Route path="referrals" element={<ReferralMonitoring />} />
             <Route path="reports" element={<Reports />} />
+            <Route path="hews" element={<ManageHEWs />} />
+            <Route path="attendance" element={<AttendanceManagement />} />
+            <Route path="attendance/schedule" element={<AttendanceManagement key="schedule" />} />
+            <Route path="tasks" element={<TaskAssignment />} />
+            <Route path="tasks/new" element={<TaskAssignment key="new" />} />
+            <Route path="notifications" element={<Notifications />} />
+            <Route path="account" element={<AccountSettings />} />
           </Route>
         </Route>
 
